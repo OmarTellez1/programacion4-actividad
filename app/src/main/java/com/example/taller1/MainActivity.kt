@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.taller1.activities.ContadorClicksActivity
+import com.example.taller1.activities.ConversorUnidadesActivity
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,6 +18,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnContadorClicks).setOnClickListener {
             startActivity(Intent(this, ContadorClicksActivity::class.java))
         }
+        findViewById<Button>(R.id.btnConversorUnidades).setOnClickListener {
+            startActivity(Intent(this, ConversorUnidadesActivity::class.java))
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)

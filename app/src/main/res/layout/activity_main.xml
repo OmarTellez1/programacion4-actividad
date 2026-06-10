@@ -22,8 +22,8 @@
         android:text="@string/conversor_unidades" />
 
     <Button
-        android:id="@+id/btnFormularioRegistro"
+        android:id="@+id/btnListadoPaises"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/formulario_registro" />
+        android:text="@string/listado_paises" />
 </LinearLayout>

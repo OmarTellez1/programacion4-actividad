@@ -27,7 +27,8 @@ class ConversorUnidadesActivity : AppCompatActivity() {
             if(kilos.isEmpty()){
                 Toast.makeText(this, "Ingrese un valor", Toast.LENGTH_LONG).show()
             }else{
-                txtResultado.setText((kilos.toDouble() * 2.20462).toString())
+                var operacion: Double = kilos.toDouble() * 2.20462
+                txtResultado.setText((Math.round(operacion).toString()))
             }
 
         }

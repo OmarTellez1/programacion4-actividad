@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.taller1.activities.ContadorClicksActivity
 import com.example.taller1.activities.ConversorUnidadesActivity
+import com.example.taller1.activities.ListadoPaisesActivity
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,6 +21,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.btnConversorUnidades).setOnClickListener {
             startActivity(Intent(this, ConversorUnidadesActivity::class.java))
+        }
+        findViewById<Button>(R.id.btnListadoPaises).setOnClickListener {
+            startActivity(Intent(this, ListadoPaisesActivity::class.java))
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

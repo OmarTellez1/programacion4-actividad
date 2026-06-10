@@ -2,7 +2,7 @@
     <string name="app_name">Taller1</string>
     <string name="contador_clicks">Contador de clicks</string>
     <string name="conversor_unidades">Conversor de unidades</string>
-    <string name="formulario_registro">Formulario de registro</string>
+    <string name="listado_paises">Listado de paises</string>
     <string name="cero">0</string>
     <string name="contar">contar</string>
     <string name="peso_en_kilos">Peso en kilos</string>

@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.taller1.R
@@ -29,7 +30,7 @@ class ListadoPaisesActivity : AppCompatActivity() {
         setContentView(R.layout.activity_listado_paises)
         val vista = findViewById<RecyclerView>(R.id.main)
         vista.adapter = adapter
-        vista.layoutManager = LinearLayoutManager(this)
+        vista.layoutManager = GridLayoutManager(this, 2)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

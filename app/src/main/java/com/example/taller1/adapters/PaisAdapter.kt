@@ -10,15 +10,17 @@ import com.bumptech.glide.Glide
 import com.example.taller1.R
 import com.example.taller1.modelos.Pais
 
-class PaisAdapter(private var datos: List<Pais>): RecyclerView.Adapter<PaisAdapter.PaisHolder>() {
+class PaisAdapter(private var datos: List<Pais>, var click: (Pais) -> Unit): RecyclerView.Adapter<PaisAdapter.PaisHolder>() {
 
     class PaisHolder(view: View): RecyclerView.ViewHolder(view){
+        var vista : View
         var imagen : ImageView
         var txtNombre : TextView
         var txtCapital : TextView
         var txtPoblacion : TextView
 
         init {
+            vista = view
             imagen = view.findViewById(R.id.imagen)
             txtNombre = view.findViewById(R.id.txtNombre)
             txtCapital = view.findViewById(R.id.txtCapital)
@@ -27,8 +29,8 @@ class PaisAdapter(private var datos: List<Pais>): RecyclerView.Adapter<PaisAdapt
 
     }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PaisHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_pais, parent, false)
-        return PaisHolder(view)
+        val vista = LayoutInflater.from(parent.context).inflate(R.layout.item_pais, parent, false)
+        return PaisHolder(vista)
     }
 
     override fun onBindViewHolder(holder: PaisHolder, position: Int) {
@@ -37,6 +39,9 @@ class PaisAdapter(private var datos: List<Pais>): RecyclerView.Adapter<PaisAdapt
         holder.txtNombre.text = pais.nombre
         holder.txtCapital.text = pais.capital
         holder.txtPoblacion.text = pais.poblacion
+        holder.vista.setOnClickListener{
+            click(pais)
+        }
     }
     override fun getItemCount() = datos.size
 

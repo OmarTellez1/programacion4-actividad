@@ -1,6 +1,7 @@
 package com.example.taller1.activities
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,7 +27,9 @@ class ListadoPaisesActivity : AppCompatActivity() {
             Pais(linkColombia, "Colombia", "Bogota", "1.900.000"),
             Pais(linkPeru, "Peru", "Lima", "10.000.000")
         )
-        val adapter = PaisAdapter(listadoPaises)
+        val adapter = PaisAdapter(listadoPaises){
+            Toast.makeText(this,it.nombre + " seleccionado ", Toast.LENGTH_LONG).show()
+        }
         setContentView(R.layout.activity_listado_paises)
         val vista = findViewById<RecyclerView>(R.id.main)
         vista.adapter = adapter
